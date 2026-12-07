@@ -1,0 +1,8 @@
+.DS_Store
+/deploy-companion/
+.env
+.env.*
+*.pem
+*.key
+~$*.docx
+/Return Resolution Assistant - Expected Content Review.docx

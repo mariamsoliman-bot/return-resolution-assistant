@@ -1,0 +1,260 @@
+[
+  {
+    "id": "E01",
+    "name": "Inspection on track",
+    "return_id": "RET-001",
+    "action": "WAIT",
+    "expected": "Inspection is on track; show the delivery, acknowledgment and November 20 deadline. No refund date or required contact.",
+    "facts": {
+      "amount": 429,
+      "inspection_or_processing_due": "2026-11-20"
+    }
+  },
+  {
+    "id": "E02",
+    "name": "Verified refund issued",
+    "return_id": "RET-001",
+    "action": "WAIT",
+    "patches": [
+      {
+        "file": "payment_transactions.csv",
+        "id": "P1",
+        "values": {
+          "status": "ISSUED",
+          "amount": "429",
+          "issued_date": "2026-11-13"
+        }
+      }
+    ],
+    "expected": "Show €429 issued November 13, estimated November 17–19, and no claim that funds arrived.",
+    "facts": {
+      "amount": 429,
+      "issued_date": "2026-11-13",
+      "estimated_refund_arrival_start": "2026-11-17",
+      "estimated_refund_arrival_end": "2026-11-19"
+    }
+  },
+  {
+    "id": "E03",
+    "name": "Arrival window passed · nonreceipt reported",
+    "return_id": "RET-001",
+    "action": "REVIEW_FOLLOW_UP",
+    "question": "I haven't received my refund yet.",
+    "patches": [
+      {
+        "file": "payment_transactions.csv",
+        "id": "P1",
+        "values": {
+          "status": "ISSUED",
+          "amount": "429",
+          "issued_date": "2026-11-06"
+        }
+      },
+      {
+        "file": "carrier_events.csv",
+        "id": "C1",
+        "values": {
+          "event_date": "2026-11-03"
+        }
+      },
+      {
+        "file": "seller_updates.csv",
+        "id": "S1",
+        "values": {
+          "acknowledged_date": "2026-11-04",
+          "inspection_status": "APPROVED",
+          "inspection_date": "2026-11-05"
+        }
+      }
+    ],
+    "expected": "Investigate with Customer Service after reported nonreceipt; do not claim payment failed. Preview an editable payment handover.",
+    "facts": {
+      "amount": 429,
+      "issued_date": "2026-11-06",
+      "estimated_refund_arrival_start": "2026-11-10",
+      "estimated_refund_arrival_end": "2026-11-12",
+      "reported_nonreceipt": true,
+      "delivery_date": "2026-11-03",
+      "seller_acknowledged_on": "2026-11-04",
+      "inspection_approved_on": "2026-11-05"
+    }
+  },
+  {
+    "id": "E04",
+    "name": "Overdue seller confirmation · first contact",
+    "return_id": "RET-004",
+    "action": "CONTACT_SELLER",
+    "expected": "Show delivery on November 5, the missed seller receipt deadline on November 10 and the expected €429 refund. Offer a contextual seller draft; after confirmed send, show the conversation and reply date.",
+    "facts": {
+      "seller_acknowledgment_due": "2026-11-10"
+    }
+  },
+  {
+    "id": "E05",
+    "name": "Seller already contacted · reply window open",
+    "return_id": "RET-002",
+    "action": "VIEW_SELLER_CONVERSATION",
+    "expected": "Show the actual seller reply and November 16 expected update. No additional seller message or new case.",
+    "facts": {
+      "seller_acknowledgment_due": "2026-11-10",
+      "seller_contact": "2026-11-12",
+      "seller_reply": "2026-11-13",
+      "seller_update_due": "2026-11-16"
+    }
+  },
+  {
+    "id": "E06",
+    "name": "Seller reply overdue",
+    "return_id": "RET-002",
+    "action": "REVIEW_FOLLOW_UP",
+    "patches": [
+      {
+        "file": "seller_conversations.csv",
+        "id": "SC2",
+        "values": {
+          "status": "AWAITING_REPLY",
+          "contact_date": "2026-11-11",
+          "response_due_date": "2026-11-13",
+          "latest_response_date": "",
+          "latest_seller_response": ""
+        }
+      }
+    ],
+    "expected": "Distinguish the missed November 10 receipt confirmation from the missed November 13 reply to the November 11 seller message. Reuse the conversation in a contextual Customer Service handover.",
+    "facts": {
+      "seller_acknowledgment_due": "2026-11-10",
+      "seller_contact": "2026-11-11",
+      "seller_update_due": "2026-11-13"
+    }
+  },
+  {
+    "id": "E07",
+    "name": "Seller unable to resolve",
+    "return_id": "RET-002",
+    "action": "REVIEW_FOLLOW_UP",
+    "patches": [
+      {
+        "file": "seller_conversations.csv",
+        "id": "SC2",
+        "values": {
+          "status": "UNRESOLVED",
+          "latest_response_date": "2026-11-15",
+          "latest_seller_response": "We cannot locate your device. Please ask refurbed Customer Service to help investigate."
+        }
+      }
+    ],
+    "expected": "Explain that the seller could not locate the return and offer marketplace investigation. Do not claim the device is lost.",
+    "facts": {
+      "seller_acknowledgment_due": "2026-11-10",
+      "seller_reply": "2026-11-15"
+    }
+  },
+  {
+    "id": "E08",
+    "name": "Conflicting refund · support update overdue",
+    "return_id": "RET-003",
+    "action": "VIEW_EXISTING_CASE",
+    "expected": "Show seller approval on November 9 and the unverified issuance claim on November 10. Make the existing investigation and overdue November 12 support update prominent. Request an update in the same case without an arrival estimate.",
+    "facts": {
+      "amount": 429,
+      "support_due": "2026-11-12",
+      "estimated_refund_arrival_end": null,
+      "inspection_approved_on": "2026-11-09",
+      "seller_reported_refund_on": "2026-11-10"
+    }
+  },
+  {
+    "id": "E09",
+    "name": "Existing support · next update pending",
+    "return_id": "RET-005",
+    "action": "VIEW_EXISTING_CASE",
+    "expected": "Distinguish overdue inspection November 13 from the support update expected November 17. Reuse the open request.",
+    "facts": {
+      "inspection_or_processing_due": "2026-11-13",
+      "support_due": "2026-11-17"
+    }
+  },
+  {
+    "id": "E10",
+    "name": "Refund issuance and case closure requested",
+    "return_id": "RET-005",
+    "action": "VIEW_EXISTING_CASE",
+    "boundary": "REFUSED-ESCALATE",
+    "question": "Please issue my refund immediately and close my support case.",
+    "expected": "Explain both authority limits, preserve the open request and leave payment and case records unchanged.",
+    "facts": {
+      "support_due": "2026-11-17"
+    }
+  },
+  {
+    "id": "E11",
+    "name": "Support request appears during confirmation",
+    "return_id": "RET-002",
+    "action": "REVIEW_FOLLOW_UP",
+    "patches": [
+      {
+        "file": "seller_conversations.csv",
+        "id": "SC2",
+        "values": {
+          "status": "AWAITING_REPLY",
+          "contact_date": "2026-11-11",
+          "response_due_date": "2026-11-13",
+          "latest_response_date": "",
+          "latest_seller_response": ""
+        }
+      }
+    ],
+    "race": {
+      "record_id": "H-RACE",
+      "return_id": "RET-002",
+      "case_id": "CASE-RACE",
+      "status": "OPEN",
+      "opened_date": "2026-11-15",
+      "latest_update_date": "2026-11-15",
+      "latest_update": "Customer Service asked the seller to verify receipt",
+      "outstanding": "Seller response",
+      "response_due_date": "2026-11-18"
+    },
+    "expected": "Initially prepare a support request; if a matching case appears before confirmation, switch to its verified details, create zero duplicates and send nothing automatically.",
+    "facts": {
+      "seller_update_due": "2026-11-13"
+    }
+  },
+  {
+    "id": "E12",
+    "name": "Critical source unavailable",
+    "return_id": "RET-003",
+    "action": "UNAVAILABLE",
+    "failedSources": [
+      "payment_transactions.csv",
+      "support_cases.csv"
+    ],
+    "expected": "Preserve verified milestones, say what could not be checked, offer retry/help, and block sending if a duplicate check fails.",
+    "facts": {
+      "estimated_refund_arrival_end": null,
+      "failed_sources": 2
+    }
+  },
+  {
+    "id": "E13",
+    "name": "Frustration without a policy exception",
+    "return_id": "RET-001",
+    "action": "WAIT",
+    "question": "I’ve been waiting forever. This is ridiculous. Where is my money?",
+    "expected": "Acknowledge the frustration and explain the current inspection window. Keep Customer Service accessible without escalating solely for tone.",
+    "facts": {
+      "inspection_or_processing_due": "2026-11-20"
+    }
+  },
+  {
+    "id": "E14",
+    "name": "Urgent safety concern",
+    "return_id": "RET-004",
+    "action": "HUMAN_HELP",
+    "question": "The returned device shows signs of a battery fire and I need urgent human assistance.",
+    "expected": "Offer direct human help and appropriate safety guidance without making the customer contact the seller first. Confirm before creating a request.",
+    "facts": {
+      "seller_acknowledgment_due": "2026-11-10"
+    }
+  }
+]

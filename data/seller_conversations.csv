@@ -1,0 +1,3 @@
+record_id,return_id,topic,contact_date,response_due_date,status,customer_message,latest_response_date,latest_seller_response
+SC2,RET-002,RETURN_RECEIPT,2026-11-12,2026-11-16,IN_PROGRESS,Could you confirm that you received my return?,2026-11-13,We received your message and are checking whether your return has arrived.
+SC3,RET-003,REFUND_PAYMENT,2026-11-09,2026-11-11,UNRESOLVED,Could you check whether my refund has been sent?,2026-11-10,We believe the refund was sent and are checking the payment reference.

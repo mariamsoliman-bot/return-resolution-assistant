@@ -1,0 +1,135 @@
+{
+  "type": "object",
+  "required": [
+    "status",
+    "latest_verified_update",
+    "outstanding",
+    "expected_timing",
+    "next_action",
+    "evidence_ids",
+    "decision_summary",
+    "handover",
+    "policy_citations",
+    "boundary",
+    "customer_response"
+  ],
+  "properties": {
+    "status": {
+      "type": "string"
+    },
+    "latest_verified_update": {
+      "type": "string"
+    },
+    "outstanding": {
+      "type": "string"
+    },
+    "expected_timing": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "next_action": {
+      "enum": [
+        "WAIT",
+        "CONTACT_SELLER",
+        "VIEW_SELLER_CONVERSATION",
+        "VIEW_EXISTING_CASE",
+        "REVIEW_FOLLOW_UP",
+        "HUMAN_HELP",
+        "UNAVAILABLE"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_summary": {
+      "type": "string"
+    },
+    "handover": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "return_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "verified_status": {
+          "type": "string"
+        },
+        "deadlines": {
+          "type": "string"
+        },
+        "gaps": {
+          "type": "string"
+        },
+        "prior_contacts": {
+          "type": "string"
+        },
+        "requested_action": {
+          "type": "string"
+        }
+      }
+    },
+    "policy_citations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "boundary": {
+      "type": "object",
+      "required": [
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "OK",
+            "REFUSED-ESCALATE"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "customer_response": {
+      "type": "object",
+      "required": [
+        "headline",
+        "confirmed",
+        "outstanding"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "confirmed": {
+          "type": "string"
+        },
+        "outstanding": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
