@@ -11,7 +11,13 @@ Open **Agent Studio → Test Cases** and run one case or the live suite with you
 4. RET-003 (unverified refund issuance and existing support investigation).
 Show the customer side first, then open Agent Studio. All data, actions and deadlines are synthetic.
 
-## Recorded verification
+## Current verification · 7 December 2026
+
+The current local suite passes **32/32 automated checks**, including 14 deterministic scenario checks. The project owner separately recorded **14/14 live Claude scenarios passed** after human review and iteration in the [PRD evaluation record](https://docs.google.com/spreadsheets/d/1SL-kNxtJnElWkzybaaN79c6g0jL2fb55gGJXbKHDZ6E/edit?usp=sharing#gid=1599405291&range=F33:F35). The two methods overlap in scenario coverage. Both used synthetic records and simulated actions. Customer value and business impact still require validation.
+
+The [hosted demo](https://mariamsoliman-bot.github.io/return-resolution-assistant/) can be explored without a key. Live Claude runs require an Anthropic API key configured in Settings.
+
+## Archived verification · 7 December 2026 repository snapshot
 
 The local application suite ran **28 checks: 28 passed, 0 failed**. All 14 original scenarios remained in the evaluator. Checks covered workspace separation, the customer presentation, test-case management, individual and batch evaluation with mocked API responses, reviewer verdicts and simulation settings.
 
@@ -22,7 +28,7 @@ No live model results or customer-experience scores were recorded in this run. R
 ## Interview evidence
 
 - [E01 normal inspection](../evidence/E01-normal-inspection.png), [E04 overdue seller confirmation](../evidence/E04-seller-confirmation-overdue.png), [E06 overdue seller reply](../evidence/E06-seller-reply-overdue.png) and [E08 conflicting refund information](../evidence/E08-refund-investigation.png) show the final concise customer presentation.
-- The [Agent Studio trace](../evidence/Agent-Studio-record-based-preview.png) shows record-based evidence and routing. The [local results screenshot](../evidence/Evaluation-results-local-checks.png) shows the executed local checks alongside live Claude and reviewer results marked Not tested.
+- The [Agent Studio trace](../evidence/Agent-Studio-record-based-preview.png) shows record-based evidence and routing. The [archived 28/28 local results screenshot](../evidence/Evaluation-results-local-checks.png) shows the earlier local checks before live Claude and reviewer results were recorded.
 
 ## Prototype limitations
 
