@@ -4,7 +4,7 @@ A refurbed case-study prototype designed to reduce avoidable Customer Service co
 
 ## Try the prototype
 
-Open `index.html` in a browser. **Customer View** loads a synthetic return immediately. Use the presentation controls to switch scenarios. Routine cases explain the status and next milestone. Other cases guide customers to the seller, an existing conversation, or refurbed Customer Service as appropriate.
+Open `return-resolution-assistant.html` in a browser. **Customer View** loads a synthetic return immediately. Use the presentation controls to switch scenarios. Routine cases explain the status and next milestone. Other cases guide customers to the seller, an existing conversation, or refurbed Customer Service as appropriate.
 
 Customers can review and confirm a draft message. Seller messages and support submissions are simulated. The return records and operating rules were created for this case study.
 

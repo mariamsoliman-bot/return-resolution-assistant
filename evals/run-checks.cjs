@@ -6,7 +6,7 @@ const vm = require("node:vm");
 
 const root = join(__dirname, "..");
 const scenarios = JSON.parse(readFileSync(join(__dirname, "eval_cases.json"), "utf8"));
-const html = readFileSync(join(root, "index.html"), "utf8");
+const html = readFileSync(join(root, "return-resolution-assistant.html"), "utf8");
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 function node(tag) {
